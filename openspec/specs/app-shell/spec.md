@@ -16,21 +16,6 @@ The same shared UI, navigation and business logic SHALL run on Android (minimum 
 - **WHEN** the user opens the iOS app
 - **THEN** the same favorites screen is shown, rendered by the shared UI
 
-### Requirement: Screens are connected through typed routes
-The app SHALL navigate between favorites, search and forecast through typed routes, and the forecast route SHALL carry the place id, name, optional country and coordinates. Back navigation SHALL follow the screen history. A screen that is not available yet SHALL be reachable as a placeholder that explains it is coming, instead of failing.
-
-#### Scenario: Back from a forecast opened from favorites
-- **WHEN** the user opens a place's forecast from the favorites list and goes back
-- **THEN** the favorites screen is shown
-
-#### Scenario: Forecast route arguments
-- **WHEN** a forecast is opened for Lima, Peru at -12.05, -77.04 with id 3936456
-- **THEN** the forecast destination receives exactly that id, name, country and coordinates
-
-#### Scenario: Screen not available yet
-- **WHEN** the user opens search before the search screen exists
-- **THEN** a placeholder screen explains it is not available yet and offers a way back
-
 ### Requirement: Content is drawn edge to edge
 Screens SHALL draw behind the system bars while keeping text and controls clear of them, in portrait and landscape.
 
@@ -62,3 +47,22 @@ The app SHALL enable request logging in debug builds only. Release builds SHALL 
 #### Scenario: Release build
 - **WHEN** a release build performs requests
 - **THEN** nothing about the requests is written to the log
+
+### Requirement: Navigation follows typed routes and the screen history
+The app SHALL navigate between favorites, search and forecast through typed routes, and the forecast route SHALL carry the place id, name, optional country and coordinates. Back navigation SHALL follow the screen history, except that search is replaced by the forecast it opens, so going back from that forecast returns to favorites.
+
+#### Scenario: Back from a forecast opened from favorites
+- **WHEN** the user opens a place's forecast from the favorites list and goes back
+- **THEN** the favorites screen is shown
+
+#### Scenario: Forecast route arguments
+- **WHEN** a forecast is opened for Lima, Peru at -12.05, -77.04 with id 3936456
+- **THEN** the forecast destination receives exactly that id, name, country and coordinates
+
+#### Scenario: Back from a forecast opened from search
+- **WHEN** the user goes favorites → search → forecast and then goes back
+- **THEN** the favorites screen is shown
+
+#### Scenario: Back from search
+- **WHEN** the user opens search from favorites and goes back without choosing a place
+- **THEN** the favorites screen is shown

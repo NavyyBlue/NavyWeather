@@ -6,11 +6,15 @@ Defines the shared visual language every screen uses: the theme, how its colors 
 ## Requirements
 
 ### Requirement: One shared Material 3 Expressive theme
-All screens SHALL use one theme from the shared design system, based on Material 3 Expressive, with its spring-based motion, its extended corner scale (4, 8, 12, 16, 20, 28, 32 and 48 dp), a shared spacing scale, and numbers that keep the same width so changing values do not shift the layout.
+All screens SHALL use one theme from the shared design system, based on Material 3 Expressive, with its spring-based motion, its extended corner scale (4, 8, 12, 16, 20, 28, 32 and 48 dp), a shared spacing scale, the Google Sans Flex typeface for every type role on both platforms, and numbers that keep the same width so changing values do not shift the layout. The typeface SHALL ship with its license.
 
 #### Scenario: Feature screen styling
 - **WHEN** a feature needs a color, type style, shape or spacing value
 - **THEN** it takes it from the shared theme instead of defining a local value
+
+#### Scenario: Same typeface on both platforms
+- **WHEN** any text is shown on Android or iOS
+- **THEN** it is rendered with Google Sans Flex instead of the platform's system font
 
 ### Requirement: Colors are generated from a single brand seed
 Every color role, in light and dark, SHALL be generated from the brand seed #1F3A93 with the Fidelity palette style, so the seed itself is the primaryContainer color in light mode. Wallpaper-based dynamic color SHALL be available only as an opt-in on Android 12 and later; everywhere else the brand scheme is used.
