@@ -24,10 +24,12 @@ NavyWeather/
 │   ├── weather/                ← Open-Meteo forecast download into the cache
 │   └── designsystem/           ← Material 3 Expressive theme and shared states
 │
-└── feature/
-    ├── favorites/
-    ├── search/
-    └── forecast/
+├── feature/
+│   ├── favorites/
+│   ├── search/
+│   └── forecast/
+│
+└── architecture-tests/         ← Rules about modules and layers, run as tests
 ```
 
 ```mermaid
@@ -60,7 +62,7 @@ graph TD
 - ❌ A `core:*` module never depends on a `feature:*` module.
 - When two features need the same behavior, it is extracted to a core module instead of creating a feature-to-feature dependency.
 
-These rules are enforced by architecture tests in Phase 5.
+These rules are [enforced by tests](#enforced-rules).
 
 ## Targets
 
@@ -90,6 +92,7 @@ feature/forecast/src/commonMain/kotlin/com/navyblue/navyweather/feature/forecast
 ├── domain/         ← Pure models, repository interfaces, use cases
 ├── data/           ← Repository implementations, DTOs, mappers, data sources
 ├── presentation/   ← Contract (State/Intent/Effect), reducer, ViewModel, screens
+├── navigation/     ← The entry point `shared` adds to the NavHost
 └── di/             ← The feature's Koin module
 ```
 
@@ -100,6 +103,27 @@ feature/forecast/src/commonMain/kotlin/com/navyblue/navyweather/feature/forecast
 3. **It scales incrementally.** A feature that grows, or whose domain must be shared, can be split into submodules at that point. Going from packages to modules is cheap; undoing over-modularization is not.
 
 **Exception:** Room needs every entity in one `@Database`, so entities and DAOs live in `core:database`. Features use them only from their `data` layer and map them to domain models.
+
+### Enforced rules
+
+`:architecture-tests` reads the source of every module with Konsist and fails the build when a rule is broken ([ADR-0019](adr/0019-architecture-rules-with-konsist.md)). The requirements are in the [`architecture-rules`](../openspec/specs/architecture-rules/spec.md) spec.
+
+| Code | May use | May not use |
+|---|---|---|
+| `feature:*` | `core:*` | Another feature, `shared` |
+| `core:*` | Other `core:*` modules | Any feature, `shared` |
+| `domain` | Kotlin, coroutines, kotlinx-datetime, `core:common`, the user preferences contract, its own types | **Anything else** (allow list) |
+| `data` | Its own `domain`, network, database, `core:weather` | `presentation`, `navigation`, `di`, Compose, MVI, design system |
+| `presentation` | Its own use cases and models, MVI, design system, route contracts | `data`, repositories, network, database, the preferences repository |
+| `navigation` | Route contracts, its own `presentation` | Anything else (allow list) |
+| `di` | Every layer of its feature: wiring them is its job | Another feature |
+
+They also check that every feature has every layer, that a use case exposes one `operator fun invoke`, that the data layer is `internal`, that repositories implement a domain contract, and that each screen follows the MVI contract: an immutable state, sealed intents and effects, and a reducer that is an `object` without coroutines or mutable state.
+
+Run only these rules:
+```bash
+./gradlew :architecture-tests:jvmTest
+```
 
 ## Patterns
 
