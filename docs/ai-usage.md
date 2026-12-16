@@ -1,10 +1,10 @@
 # AI usage report
 
-The challenge requires AI to be part of the whole project and its use to be documented. This report says which tools were used, what they did in each phase, what the author decided or corrected, and how the output was checked. Everything in it can be traced to the [pull requests](https://github.com/NavyyBlue/NavyWeather/pulls?q=is%3Apr), the [specs](../openspec/specs), the [ADRs](adr/README.md) and the [phase documents](phases).
+The challenge requires AI to be part of the whole project and its use to be documented. This report says which tools were used, what they did in each phase, what the author decided or corrected, and how the output was checked. Most of it can be traced to the [pull requests](https://github.com/NavyyBlue/NavyWeather/pulls?q=is%3Apr), the [specs](../openspec/specs), the [ADRs](adr/README.md) and the [phase documents](phases); the author's choices that are not recorded there, such as MVI over MVVM, come from the working sessions with the agent.
 
 ## In short
 
-- The AI agent wrote most of the code, tests and documents. The author set the direction, chose between alternatives, approved every proposal before it was implemented and merged every phase.
+- The AI agent wrote most of the code, tests and documents. The author set the direction, chose between alternatives, approved every proposal and every merge.
 - The agent worked from an approved spec, not from loose prompts.
 - Nothing was accepted only because the agent said it worked: tests, both builds, runs on a phone and on the iOS simulator, and code review decided.
 
@@ -22,10 +22,10 @@ A single agent was used instead of several assistants, so one tool had the conte
 ## How AI and author worked together
 
 1. The agent writes a **proposal**: scope, requirements with scenarios, design and tasks.
-2. The author **reviews and approves** it, or asks for changes. No code exists before this point.
+2. The author **reviews and approves** it, or asks for changes. Nothing is added to the repository before this point, except the proposal itself.
 3. The agent **implements** it, with a test for each scenario that can be tested.
 4. The result is **verified** against the spec, reviewed and run on devices.
-5. The author **merges** the pull request.
+5. The author **approves the merge** of the pull request.
 
 ## Use in each phase
 
@@ -80,7 +80,7 @@ These defects were in code the agent wrote. They were found by review and tests 
 
 **Quality.** It was protected by the process, not by trust in the tool:
 
-- Requirements exist before the code, with scenarios that become tests.
+- Each phase's requirements are approved before its code is added, with scenarios that become tests.
 - Shared tests run on the JVM and on the iOS simulator: 157 and 130 tests at the end of Phase 5, the JVM figure including the architecture rules.
 - The architecture rules fail the build when a boundary is crossed, whoever writes the code.
 - Both apps were run and walked through, on an Android phone (including the R8 release build) and on the iOS simulator.
