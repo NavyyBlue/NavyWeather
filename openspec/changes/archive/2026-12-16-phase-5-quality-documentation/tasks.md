@@ -17,7 +17,7 @@
 - [x] 3.1 Write ADR 0019 (architecture rules with Konsist in a JVM-only module) and add it to `docs/adr/README.md`
 - [x] 3.2 Update `docs/architecture.md` (module list, rules table, remove the Phase 5 marker) and `docs/tech-stack.md` (link to the README table)
 - [x] 3.3 Complete the README: full justification table, challenge checklist with links, and architecture test command; verify every relative link in the README and `docs/` resolves
-- [ ] 3.4 Write `docs/ai-usage.md` from the repository's history, and have the author review it and provide or decline the productivity estimate
+- [x] 3.4 Write `docs/ai-usage.md` from the repository's history, and have the author review it and provide or decline the productivity estimate
 - [x] 3.5 Write `docs/phases/phase-5-quality-documentation.md` and update the README roadmap
 
 ## 4. Integration check

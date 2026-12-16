@@ -2,7 +2,7 @@
 
 ## Context
 
-The layers of a feature are packages in one module ([ADR-0002](../../../docs/adr/0002-clean-architecture-layers-as-packages.md)), so the compiler does not stop `domain` from importing `data`. That ADR accepted the risk on the condition that architecture tests would cover it in this phase. See proposal.md for the motivation and the specs for the requirements.
+The layers of a feature are packages in one module ([ADR-0002](../../../../docs/adr/0002-clean-architecture-layers-as-packages.md)), so the compiler does not stop `domain` from importing `data`. That ADR accepted the risk on the condition that architecture tests would cover it in this phase. See proposal.md for the motivation and the specs for the requirements.
 
 Before writing this design, Konsist 0.18.1 was tried on the current code:
 - It parses every production source set (common, Android, iOS, JVM) of every module with Kotlin 2.4.21.
@@ -27,7 +27,7 @@ The last two would make the rules look green without protecting anything, so the
 
 | ADR | Decision |
 |---|---|
-| 0019 (written in this change) | Architecture rules with Konsist in a dedicated JVM-only module |
+| [0019](../../../../docs/adr/0019-architecture-rules-with-konsist.md) | Architecture rules with Konsist in a dedicated JVM-only module |
 
 ### `:architecture-tests`
 
@@ -43,8 +43,8 @@ The last two would make the rules look green without protecting anything, so the
 | Test class | Rules |
 |---|---|
 | `ModuleBoundariesTest` | Feature → feature and core → feature/`shared`, by imports and by `project(...)` or `projects...` dependencies in build files |
-| `LayerBoundariesTest` | `domain` by allow list; `data` and `presentation` by deny list; `navigation` uses only `presentation` and the route contracts |
-| `ConventionsTest` | Use cases with one public `invoke`; `*RepositoryImpl` and `*Dto` internal; implementations implement a domain interface |
+| `LayerBoundariesTest` | Every feature has every layer and no code outside them; `domain` by allow list; `data` and `presentation` by deny list; `navigation` uses only `presentation` and the route contracts |
+| `ConventionsTest` | Use cases with one public `invoke`; everything in `data` internal; repositories implement a domain interface |
 | `MviContractTest` | States are data classes with only `val`; intents and effects are sealed; reducers are objects without coroutine imports or `var` |
 
 - **`domain` uses an allow list**, so an unknown library fails by default. Allowed: `kotlin.*`, `kotlinx.coroutines.*`, `kotlinx.datetime.*`, `core.common.*`, the domain package of the same feature, and from `core:datastore` only `UserPreferencesRepository` and `TemperatureUnit`. Those two are a contract and an enum; the DataStore implementation stays out.

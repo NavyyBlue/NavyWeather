@@ -1,6 +1,6 @@
 # Phase 5 — Quality and documentation
 
-**OpenSpec change:** `phase-5-quality-documentation`
+**OpenSpec change:** [`phase-5-quality-documentation`](../../openspec/changes/archive/2026-12-16-phase-5-quality-documentation/) (archived; requirements now in [`openspec/specs/`](../../openspec/specs/))
 **Capabilities:** `architecture-rules` (new), `build-system` (changed)
 **ADRs:** [0019](../adr/0019-architecture-rules-with-konsist.md)
 
