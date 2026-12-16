@@ -12,12 +12,35 @@ The challenge requires AI to be part of the whole project and its use to be docu
 
 | Tool | Used for | Why this tool |
 |---|---|---|
-| **Claude Code** (Anthropic) | Comparing alternatives, writing specs, ADRs, code, tests and documents, running Gradle and Xcode, and fixing what failed | It works on the repository itself: it reads the code, edits it, runs the build and reads the errors. A chat assistant or line completion cannot close that loop, and a multiplatform project has many errors that only appear when each target is built. |
+| **Claude Code** (Anthropic) | Comparing alternatives, writing specs, ADRs, code, tests and documents, running Gradle and Xcode, and fixing what failed | Quality and efficiency on this kind of work, supported by published data: see [Why Claude Code](#why-claude-code). |
 | **Claude Code's `code-review` skill** | Reviewing each phase's diff before merge (Phases 2 and 3) | A separate pass that looks for defects instead of defending what was written. |
 | **Android and iOS device tools in Claude Code** | Installing the apps, walking through the flows and taking screenshots | Some problems are visible only in the running app: insets, the keyboard, theme, R8. |
 | **OpenSpec** (not an AI tool) | Giving the agent an approved scope and checking the result against it | An agent drifts from the intended scope when it starts from a vague request ([ADR-0001](adr/0001-spec-driven-development-with-openspec.md)). |
 
 A single agent was used instead of several assistants, so one tool had the context of the specs, the decisions and the code.
+
+### Why Claude Code
+
+Claude Code was chosen for quality and efficiency. A multiplatform project has many errors that only appear when each target is built, so the tool had to work on the repository itself: read the code, edit it, run Gradle and Xcode, and fix what fails. That rules out chat assistants and line completion, and leaves the coding agents: Claude Code, Codex, Cursor, Copilot's agent and Gemini's.
+
+Published data supports choosing Claude Code among them (sources consulted on 2026-12-16).
+
+**Quality.** [Android Bench](https://developer.android.com/bench/archive) is the closest match to this project. Google, which makes a competing model, runs it on 30 long Android tasks, including migrations to Kotlin Multiplatform and to Ktor. In the edition of November 25, 2026, the day this repository started, the three best results were Claude models running in Claude Code. The best result of each agent family, plus the model used here:
+
+| Model and agent | Tasks solved | Confidence range | Time per run | Cost per run |
+|---|---|---|---|---|
+| Claude Fable 5.2, Claude Code | 40.0% | 24.0–54.7 | 84.3 h | $2,989.6 |
+| **Claude Opus 5.5, Claude Code** (used in this project) | **37.3%** | 22.0–52.0 | 56.6 h | $1,150.3 |
+| GPT 6.1 Sol, Codex | 29.3% | 15.3–42.7 | 26.6 h | $99.5 |
+| Gemini 4 Neon, Antigravity | 26.0% | 12.0–40.7 | 25.3 h | $624.0 |
+
+**Efficiency.** Here it means less of the author's time spent correcting failed attempts, so solving more tasks was worth more than speed or price per run. By those two measures Claude Code is **not** the best option: in the same table, Codex is about twice as fast and more than ten times cheaper.
+
+**What the data does not prove:**
+
+- The confidence ranges overlap, so the advantage is likely but not conclusive.
+- No agent wins everywhere. A [study of 7,156 pull requests](https://arxiv.org/abs/2602.08915) (MSR 2026) found that Claude Code led in new features (72.6% accepted), which is most of this project, but Codex was ahead overall (77.9% against 71.9%). It had only 139 pull requests from Claude Code, and older models.
+- Benchmarks do not measure time saved. [METR](https://metr.org/blog/2026-02-24-uplift-update/), which studies it with experienced developers, describes its own latest data as an unreliable signal. This is one more reason why this report gives no time-saving figure.
 
 ## How AI and author worked together
 
