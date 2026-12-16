@@ -27,14 +27,14 @@ Published data supports choosing Claude Code among them (sources consulted on 20
 
 **Quality.** [Android Bench](https://developer.android.com/bench/archive) is the closest match to this project. Google, which makes a competing model, runs it on 30 long Android tasks, including migrations to Kotlin Multiplatform and to Ktor. In the edition of November 25, 2026, the day this repository started, the three best results were Claude models running in Claude Code. The best result of each agent family, plus the model used here:
 
-| Model and agent | Tasks solved | Confidence range | Time per run | Cost per run |
-|---|---|---|---|---|
-| Claude Fable 5.2, Claude Code | 40.0% | 24.0–54.7 | 84.3 h | $2,989.6 |
-| **Claude Opus 5.5, Claude Code** (used in this project) | **37.3%** | 22.0–52.0 | 56.6 h | $1,150.3 |
-| GPT 6.1 Sol, Codex | 29.3% | 15.3–42.7 | 26.6 h | $99.5 |
-| Gemini 4 Neon, Antigravity | 26.0% | 12.0–40.7 | 25.3 h | $624.0 |
+| Model and agent | Tasks solved | Confidence range | Time per run |
+|---|---|---|---|
+| Claude Fable 5.2, Claude Code | 40.0% | 24.0–54.7 | 84.3 h |
+| **Claude Opus 5.5, Claude Code** (used in this project) | **37.3%** | 22.0–52.0 | 56.6 h |
+| GPT 6.1 Sol, Codex | 29.3% | 15.3–42.7 | 26.6 h |
+| Gemini 4 Neon, Antigravity | 26.0% | 12.0–40.7 | 25.3 h |
 
-**Efficiency.** Here it means less of the author's time spent correcting failed attempts, so solving more tasks was worth more than speed or price per run. By those two measures Claude Code is **not** the best option: in the same table, Codex is about twice as fast and more than ten times cheaper.
+**Efficiency.** Here it means less of the author's time spent correcting failed attempts, so solving more tasks was worth more than speed per run. By speed alone Claude Code is **not** the best option: in the same table, Codex is about twice as fast.
 
 **What the data does not prove:**
 
