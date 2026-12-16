@@ -1,6 +1,6 @@
 # Phase 4 — Search and forecast
 
-**OpenSpec change:** `phase-4-search-forecast`
+**OpenSpec change:** [`phase-4-search-forecast`](../../openspec/changes/archive/2026-12-16-phase-4-search-forecast/) (archived; requirements now in [`openspec/specs/`](../../openspec/specs/))
 **Capabilities:** `city-search`, `weather-forecast` (new); `app-shell`, `favorite-places`, `design-system` (changed)
 **ADRs:** [0016](../adr/0016-search-as-you-type.md), [0017](../adr/0017-adaptive-forecast-layout.md), [0018](../adr/0018-google-sans-flex-typeface.md)
 
@@ -61,7 +61,7 @@ Android app on a connected device or emulator:
 
 iOS app: open `iosApp/iosApp.xcodeproj`, choose the `NavyWeather` scheme and a simulator, and press Run.
 
-Validate the OpenSpec change:
+Validate the OpenSpec specs:
 ```bash
-openspec validate --changes --strict
+openspec validate --specs --strict
 ```

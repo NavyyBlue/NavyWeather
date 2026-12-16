@@ -23,9 +23,9 @@ Phase 3 delivered favorites, the composition root with placeholder destinations,
 
 | ADR | Decision |
 |---|---|
-| [0016](../../../docs/adr/0016-search-as-you-type.md) | Search as you type: the use case trims the query and enforces the 2-character minimum. The ViewModel debounces for 350 ms and cancels the previous search job on every keystroke. Retry skips the debounce |
-| [0017](../../../docs/adr/0017-adaptive-forecast-layout.md) | The forecast adapts by available width (`BoxWithConstraints`, at least 840 dp → two panes) instead of by device type |
-| [0018](../../../docs/adr/0018-google-sans-flex-typeface.md) | Google Sans Flex (variable, SIL OFL 1.1) bundled as a Compose resource and used by every typography role |
+| [0016](../../../../docs/adr/0016-search-as-you-type.md) | Search as you type: the use case trims the query and enforces the 2-character minimum. The ViewModel debounces for 350 ms and cancels the previous search job on every keystroke. Retry skips the debounce |
+| [0017](../../../../docs/adr/0017-adaptive-forecast-layout.md) | The forecast adapts by available width (`BoxWithConstraints`, at least 840 dp → two panes) instead of by device type |
+| [0018](../../../../docs/adr/0018-google-sans-flex-typeface.md) | Google Sans Flex (variable, SIL OFL 1.1) bundled as a Compose resource and used by every typography role |
 
 ### `feature:search`
 
@@ -81,7 +81,7 @@ Phase 3 delivered favorites, the composition root with placeholder destinations,
 
 ### Typeface (`core:designsystem`)
 
-- `composeResources/font/google_sans_flex.ttf` is the variable font, renamed to a valid resource name. `composeResources/files/OFL.txt` carries the license.
+- `composeResources/font/google_sans_flex.ttf` is the variable font, renamed to a valid resource name. `composeResources/files/licenses/google-sans-flex/` carries the license (`OFL.txt`) and the trademark note (`TRADEMARKS.md`).
 - `NavyTypography` becomes `@Composable fun navyTypography(): Typography`. It builds a `FontFamily` from the variable font, with instances for weights 400, 500, 600 and 700 (`FontVariation.Settings(FontVariation.weight(w))`), and copies Material's default type scale onto that family.
 - `NavyWeatherTheme` passes it to `MaterialExpressiveTheme`. `tabularNumbers()` is kept, because Google Sans Flex supports `tnum`.
 - A test asserts that every typography role uses the Google Sans Flex family.
