@@ -38,3 +38,6 @@ include(":shared")
 
 // Apps
 include(":androidApp")
+
+// Rules about the project itself (tests only)
+include(":architecture-tests")

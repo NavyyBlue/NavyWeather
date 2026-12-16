@@ -38,3 +38,4 @@ An ADR records one architectural or technology decision: the context, what was d
 | [0016](0016-search-as-you-type.md) | Search as you type, debounced in the ViewModel | Accepted | 4 |
 | [0017](0017-adaptive-forecast-layout.md) | Forecast layout adapts to the available width | Accepted | 4 |
 | [0018](0018-google-sans-flex-typeface.md) | Google Sans Flex as the app typeface | Accepted | 4 |
+| [0019](0019-architecture-rules-with-konsist.md) | Architecture rules with Konsist in a JVM-only module | Accepted | 5 |
